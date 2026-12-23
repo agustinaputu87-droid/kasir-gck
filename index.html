@@ -1054,7 +1054,7 @@ function openImporter({title,fields,onImport,extraField}){
 /* ================= AUTH & SHELL ================= */
 function renderLogin(){
  S.user=null;closeAll();
- $('#root').innerHTML=`<div id="login"><div class="hero"><img src="${S.settings.toko.logo||LOGO}" alt="" style="background:#fff;border-radius:18px;padding:14px 18px;box-sizing:border-box"><h1>${esc(S.settings.toko.nama).replace(/^UD\.\s*/i,'')}</h1><p>Point of Sale · Offline</p></div>
+ $('#root').innerHTML=`<div id="login"><div class="hero"><img src="${S.settings.toko.logo||LOGO}" alt="" style="background:#fff;border-radius:18px;padding:14px 18px;box-sizing:border-box"><h1>${esc(S.settings.toko.nama).replace(/^UD\.\s*/i,'')}</h1><p>Point of Sale · ${window.Android?'Offline':'Online'}</p></div>
   <form class="lbox" id="lf"><h2>Selamat datang</h2><p class="sub">Masuk untuk mulai bertransaksi</p>
   <div class="f"><label>Username</label><input name="u" autocomplete="username" autocapitalize="off" required></div>
   <div class="f"><label>Password</label><input name="p" type="password" autocomplete="current-password" required></div>
@@ -1075,7 +1075,7 @@ const SHORT={riwayat:'Riwayat',pelanggan:'Pelanggan',produk:'Produk',kalkulator:
 function renderShell(){
  const items=NAV.filter(n=>!n[0]||!n[2]||isAdmin());const nav=items.filter((n,i)=>n[0]||(i>0&&items[i+1]&&items[i+1][0])).map(n=>n[0]?`<button data-v="${n[0]}" title="${n[1]}">${ico(n[0])}<span class="lbl">${SHORT[n[0]]||n[1]}</span></button>`:'<span class="dv"></span>').join('');
  try{document.title=BRAND()+' · Kasir'}catch(e){}
- $('#root').innerHTML=`<div class="shell"><header class="tophd"><div class="hrow"><div class="sbrand"><img src="${ICON}" alt="" style="object-fit:contain;background:#fff"><div><b>${esc(BRAND())}</b><small>Point of Sale · Offline · ${esc(S.settings.toko.nama)}</small></div></div><span class="sp"></span><span class="clock" id="clock"></span>
+ $('#root').innerHTML=`<div class="shell"><header class="tophd"><div class="hrow"><div class="sbrand"><img src="${ICON}" alt="" style="object-fit:contain;background:#fff"><div><b>${esc(BRAND())}</b><small>Point of Sale · ${window.Android?'Offline':'Online'} · ${esc(S.settings.toko.nama)}</small></div></div><span class="sp"></span><span class="clock" id="clock"></span>
  <div class="usr"><button class="bell" id="bell" onclick="rqList()" title="Permohonan perubahan transaksi">${ico('bell')}<span class="bn">0</span></button><div class="avatar">${esc(S.user.nama.charAt(0).toUpperCase())}</div><div class="who2"><b>${esc(S.user.nama)}</b><span>${isAdmin()?'Admin':'Kasir'}</span></div><button onclick="logout()" title="Keluar">${ico('logout')}</button></div></div>
  <nav class="tnav" id="nav">${nav}</nav></header><main id="view"></main></div>`;
  $$('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
